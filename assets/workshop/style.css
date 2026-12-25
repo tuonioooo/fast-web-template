@@ -733,6 +733,32 @@ dialog {
   max-width: none;
   overflow: auto;
 }
+#searchDialog {
+  --scroll-thumb: rgba(201, 177, 148, 0.52);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+/* Non-auto standard values override WebKit's pixel width and thumb styles. */
+@supports selector(::-webkit-scrollbar) {
+  #searchDialog {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  #searchDialog::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+  }
+  #searchDialog::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  #searchDialog::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 6px;
+  }
+  #searchDialog::-webkit-scrollbar-thumb:hover {
+    background: rgba(220, 183, 139, 0.82);
+  }
+}
 dialog::backdrop {
   background: #04080dc9;
   backdrop-filter: blur(9px);
