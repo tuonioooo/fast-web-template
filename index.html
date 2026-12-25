@@ -1,329 +1,120 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="浏览 Fast Web Template 的前端页面模板，按分类和关键词查找，点击打开演示。">
-  <title>Fast Web Template · 模板画廊</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --background: #0c0b14;
-      --surface: #15141f;
-      --surface-hover: #1a1926;
-      --border: #302e41;
-      --text: #f2f1f8;
-      --muted: #b0aec4;
-      --accent: #b4a8ff;
-      --accent-ink: #141025;
-      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    .page {
-      width: min(1200px, calc(100% - 32px));
-      margin-inline: auto;
-    }
-
-    .site-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      padding-block-start: 20px;
-    }
-
-    .brand {
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: 750;
-      letter-spacing: -.025em;
-    }
-
-    .site-search {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 44px;
-      padding: 0 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: .875rem;
-    }
-
-    .site-search label { flex: none; cursor: text; }
-
-    .site-search input {
-      flex: 1;
-      min-width: 0;
-      min-height: 42px;
-      padding: 0;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--text);
-      font: inherit;
-    }
-
-    .site-search input::placeholder { color: var(--muted); opacity: .84; }
-    .site-search:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    .intro { margin-block: 24px 20px; }
-
-    .intro h1 {
-      margin: 0;
-      font-size: clamp(1.75rem, 7.4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -.045em;
-      line-height: 1.15;
-      text-wrap: balance;
-    }
-
-    .intro p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: .9375rem;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .chip,
-    .reset-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding-inline: 11px;
-      color: var(--text);
-      background: transparent;
-      border: 1px solid #423e58;
-      border-radius: 999px;
-      font: inherit;
-      font-size: .8125rem;
-      cursor: pointer;
-      transition: background-color .16s ease, border-color .16s ease;
-    }
-
-    .chip-count {
-      padding-inline-start: 6px;
-      border-inline-start: 1px solid currentColor;
-      font-size: .75rem;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .chip:hover, .reset-button:hover { background: var(--surface-hover); border-color: var(--accent); }
-    .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
-
-    :where(a, button):focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    .result-count {
-      margin: -6px 0 12px;
-      color: var(--muted);
-      font-size: .875rem;
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
-
-    .template-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface);
-      color: inherit;
-      text-decoration: none;
-      transition: background-color .16s ease, border-color .16s ease;
-    }
-
-    .template-card:hover, .template-card:focus-visible {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-    }
-
-    .card-shine {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: inset 0 1px 0 #f2f1f812;
-      pointer-events: none;
-    }
-
-    .card-preview {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      background: var(--background);
-    }
-
-    .card-preview img {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .card-inner {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
-      padding: 0 4px 2px;
-    }
-
-    .template-card:not(:has(.card-preview)) .card-inner { padding-block-start: 4px; }
-
-    .card-tag {
-      margin: 0;
-      color: var(--accent);
-      font-size: .75rem;
-    }
-
-    .template-card h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 720;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
-
-    .card-description {
-      margin: 0;
-      color: var(--muted);
-      font-size: .875rem;
-      overflow-wrap: anywhere;
-    }
-
-    .card-footer {
-      padding-top: 6px;
-      margin-top: auto;
-      color: var(--accent);
-      font-size: .8125rem;
-      font-weight: 650;
-    }
-
-    .template-card:hover .view-btn { text-decoration: underline; text-underline-offset: 3px; }
-
-    .empty-state {
-      padding: 36px 16px;
-      border: 1px dashed #423e58;
-      border-radius: 16px;
-      text-align: center;
-    }
-
-    .empty-state h2 { margin: 0; font-size: 1.125rem; }
-    .empty-state p { margin: 6px 0 16px; color: var(--muted); }
-    .reset-button { padding-inline: 16px; }
-
-    .site-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 20px;
-      margin-top: 32px;
-      padding-block: 20px 28px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: .875rem;
-    }
-
-    .site-footer a { color: var(--accent); text-underline-offset: 3px; }
-
-    @media (min-width: 560px) {
-      .page { width: min(1200px, calc(100% - 64px)); }
-      .site-header { padding-top: 24px; }
-      .site-search { width: min(320px, 50%); padding-inline: 16px; }
-      .intro { margin-block: 34px 30px; }
-      .intro p { margin-top: 12px; font-size: 1rem; }
-      .filters { margin-bottom: 30px; }
-      .chip { padding-inline: 16px; font-size: .875rem; }
-      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    }
-
-    @media (min-width: 820px) {
-      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (min-width: 1100px) {
-      .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .template-card, .chip, .reset-button { transition: none; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <header class="site-header">
-      <div class="brand">Fast Web Template</div>
-      <form class="site-search" id="template-search" role="search" hidden>
-        <label for="searchInput">搜索模板</label>
-        <input type="search" id="searchInput" placeholder="名称、关键词…" autocomplete="off" aria-controls="gallery">
-      </form>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Fast Web Template · 夜间前端工坊</title>
+    <meta
+      name="description"
+      content="沿着一张夜间工作台，浏览 Fast Web Template 的真实模板、网站与动效、创作工具。"
+    />
+    <link rel="stylesheet" href="./assets/workshop/style.css" />
+  </head>
+  <body class="motion-on">
+    <a class="skip" href="#station-cards">跳到模板展示</a>
+    <div class="stage" id="stage" aria-hidden="true">
+      <img
+        class="stage-image visible"
+        data-bg="0"
+        src="./assets/workshop/entrance.webp"
+        alt=""
+        decoding="async"
+      />
+      <img class="stage-image" data-bg="1" src="./assets/workshop/cards.webp" alt="" decoding="async" />
+      <img class="stage-image" data-bg="2" src="./assets/workshop/data.webp" alt="" decoding="async" />
+      <img class="stage-image" data-bg="3" src="./assets/workshop/covers.webp" alt="" decoding="async" />
+      <img class="stage-image" data-bg="4" src="./assets/workshop/sites.webp" alt="" decoding="async" />
+      <img class="stage-image" data-bg="5" src="./assets/workshop/tools.webp" alt="" decoding="async" />
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="top" id="topnav">
+      <a class="brand" href="#top" aria-label="Fast Web Template 首页">
+        <b>FAST WEB TEMPLATE</b>
+        <span>夜间前端工坊</span>
+      </a>
+      <i class="header-line"></i>
+      <nav class="top-links" aria-label="全站导航">
+        <a href="#station-cards" class="repo">浏览工位</a>
+        <a
+          class="repo"
+          href="https://github.com/tuonioooo/fast-web-template"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+        <button type="button" id="favoritesTrigger" class="top-btn" aria-label="收藏">
+          <span aria-hidden="true">☆</span>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+        <button
+          type="button"
+          class="top-btn search-trigger"
+          id="searchTrigger"
+          aria-label="搜索全部模板"
+        >
+          <span aria-hidden="true">⌕</span>
+          <span class="search-name">
+            搜索
+            <span data-total></span>
+            种模板
+          </span>
+          <kbd class="key">/</kbd>
+        </button>
+        <button
+          class="top-btn motion-btn"
+          id="motionToggle"
+          type="button"
+          aria-pressed="true"
+          aria-label="关闭动效"
+        >
+          <span aria-hidden="true">◉</span>
+          <span class="motion-label">动效：开</span>
+        </button>
+      </nav>
     </header>
-
-    <main>
-      <div class="intro">
-        <h1>精选前端页面模板</h1>
-        <p><span id="template-total" hidden></span>从静态卡片到交互动效，点开即可演示。</p>
-      </div>
-
-      <div class="filters" id="filters" role="group" aria-label="模板分类" hidden>
-        <button class="chip" type="button" data-filter="all" aria-pressed="true" aria-controls="gallery">全部 <span class="chip-count"></span></button>
-        <button class="chip" type="button" data-filter="cards" aria-pressed="false" aria-controls="gallery">卡片 <span class="chip-count"></span></button>
-        <button class="chip" type="button" data-filter="data" aria-pressed="false" aria-controls="gallery">数据与后台 <span class="chip-count"></span></button>
-        <button class="chip" type="button" data-filter="covers" aria-pressed="false" aria-controls="gallery">视频封面 <span class="chip-count"></span></button>
-        <button class="chip" type="button" data-filter="sites" aria-pressed="false" aria-controls="gallery">网站与动效 <span class="chip-count"></span></button>
-        <button class="chip" type="button" data-filter="tools" aria-pressed="false" aria-controls="gallery">工具与应用 <span class="chip-count"></span></button>
-      </div>
-      <p class="result-count visually-hidden" id="result-count" role="status"></p>
-
+    <main id="main">
+      <section class="chapter hero" id="top" data-scene="0" aria-labelledby="heroTitle">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span>
+                FWT /
+                <span data-total></span>
+                种真实模板 · 5 个创作工位
+              </span>
+            </div>
+            <h1 id="heroTitle">
+              从一个灵感，
+              <span>到你的下一个网页。</span>
+            </h1>
+            <p>
+              把设计、代码与想象力放在同一张工作台。
+              <br />
+              从图文卡片到沉浸式交互，探索 Fast Web Template 的开源前端作品。
+            </p>
+            <a class="hero-cta" href="#station-cards">
+              进入工作台
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <aside class="toc" aria-label="模板工位目录">
+            <div class="toc-head">
+              目录
+              <span>
+                05 工位 /
+                <span data-total></span>
+                模板
+              </span>
+            </div>
+            <ol id="toc"></ol>
+          </aside>
+        </div>
+        <p class="intro-note">SCROLL TO EXPLORE / 向下滚动，沿着工作台走一遍</p>
+      </section>
+      <div id="stations">
       <section class="gallery" id="gallery" aria-label="模板画廊">
         <a class="template-card" href="./web/admin_dashboard/meta_admin_dashboard.html" target="_blank" rel="noopener noreferrer"
           data-category="data" data-name="meta风格后台管理面板" aria-labelledby="template-1">
@@ -724,95 +515,70 @@
           </div>
         </a>
       </section>
-
-      <div class="empty-state" id="empty-state" hidden>
-        <h2>没有找到匹配的模板</h2>
-        <p>换个关键词，或查看其他分类。</p>
-        <button class="reset-button" id="reset-filters" type="button">清除筛选</button>
       </div>
+      <section class="chapter end" id="end" data-scene="0">
+        <div class="eyebrow">END OF THE WORKBENCH</div>
+        <h2>好想法，值得做出来。</h2>
+        <p>
+          <span data-total></span>
+          个模板 ·
+          <span data-previews></span>
+          张实景预览
+        </p>
+        <p>
+          <a
+            href="https://github.com/tuonioooo/fast-web-template"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            查看仓库 ↗
+          </a>
+          　
+          <a href="#top">回到工坊入口 ↑</a>
+        </p>
+      </section>
     </main>
-
-    <footer class="site-footer">
-      <span>Fast Web Template</span>
-      <a href="https://github.com/tuonioooo/fast-web-template" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 ↗</a>
-    </footer>
-  </div>
-
-  <script>
-    const searchForm = document.getElementById('template-search');
-    const search = document.getElementById('searchInput');
-    const filters = document.getElementById('filters');
-    const chips = [...filters.querySelectorAll('[data-filter]')];
-    const total = document.getElementById('template-total');
-    const resultCount = document.getElementById('result-count');
-    const gallery = document.getElementById('gallery');
-    const emptyState = document.getElementById('empty-state');
-    const normalize = (text) => text.normalize('NFKC').toLowerCase().trim();
-
-    const cards = [...gallery.querySelectorAll('.template-card')].map((link) => {
-      const text = ['.card-tag', 'h2', '.card-description']
-        .map((selector) => link.querySelector(selector).textContent);
-      return {
-        link,
-        category: link.dataset.category,
-        searchText: normalize([link.dataset.name, ...text].join(' '))
-      };
-    });
-
-    const counts = new Map([['all', cards.length]]);
-    for (const { category } of cards) {
-      counts.set(category, (counts.get(category) ?? 0) + 1);
-    }
-    for (const chip of chips) {
-      chip.querySelector('.chip-count').textContent = counts.get(chip.dataset.filter) ?? 0;
-    }
-
-    let selectedCategory = 'all';
-
-    function updateGallery() {
-      const terms = normalize(search.value).split(/\s+/).filter(Boolean);
-      let visibleCount = 0;
-      for (const { link, category, searchText } of cards) {
-        const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
-        const matchesSearch = terms.every((term) => searchText.includes(term));
-        link.hidden = !(matchesCategory && matchesSearch);
-        if (!link.hidden) visibleCount += 1;
-      }
-
-      for (const chip of chips) {
-        chip.setAttribute('aria-pressed', String(chip.dataset.filter === selectedCategory));
-      }
-
-      gallery.hidden = visibleCount === 0;
-      emptyState.hidden = visibleCount > 0;
-      resultCount.textContent = '显示 ' + visibleCount + ' 个模板';
-      resultCount.classList.toggle('visually-hidden', selectedCategory === 'all' && terms.length === 0);
-    }
-
-    for (const chip of chips) {
-      chip.addEventListener('click', () => {
-        selectedCategory = chip.dataset.filter;
-        updateGallery();
-      });
-    }
-
-    searchForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      updateGallery();
-    });
-    search.addEventListener('input', updateGallery);
-    document.getElementById('reset-filters').addEventListener('click', () => {
-      selectedCategory = 'all';
-      search.value = '';
-      updateGallery();
-      search.focus();
-    });
-
-    total.textContent = cards.length + ' 个模板 · ';
-    total.hidden = false;
-    searchForm.hidden = false;
-    filters.hidden = false;
-    updateGallery();
-  </script>
-</body>
+    <nav class="track" aria-label="工位滚动导航">
+      <div class="track-left">
+        <div id="trackState" class="track-state" role="status">入口 / 下一站 01 图文卡片</div>
+        <ol class="track-list" id="trackList"></ol>
+      </div>
+      <div class="track-right">
+        <span class="track-label">FAST WEB TEMPLATE · WORKBENCH</span>
+        <a href="#top">回到入口 ↑</a>
+      </div>
+    </nav>
+    <dialog id="searchDialog" aria-labelledby="searchTitle">
+      <div class="dialog-head">
+        <h2 id="searchTitle">搜索工坊</h2>
+        <button class="close" type="button" data-close="search" aria-label="关闭搜索">×</button>
+      </div>
+      <label class="search-input">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索模板名称、分类或关键词..."
+          aria-label="搜索模板"
+        />
+      </label>
+      <div class="filters">
+        <select id="category" aria-label="模板分类">
+          <option value="">全部分类</option>
+        </select>
+        <button type="button" id="reset-filters">清除筛选</button>
+      </div>
+      <div class="search-meta">
+        <span id="searchCount" role="status" style="font-size: 13px; color: #d3bda9"></span>
+        <label>
+          <input id="favoriteOnly" type="checkbox" />
+          只看收藏
+        </label>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </dialog>
+    <dialog id="detailDialog" aria-labelledby="detailTitle"><div id="detailContent"></div></dialog>
+    <script src="./assets/workshop/main.js"></script>
+  </body>
 </html>
