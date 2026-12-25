@@ -1,4 +1,6 @@
 :root {
+  --scroll-thumb: rgba(196, 170, 144, 0.28);
+  --scroll-hover: rgba(220, 183, 139, 0.55);
   --ink: #0b1119;
   --paper: #f2eae0;
   --muted: #c7bdb0;
@@ -12,6 +14,34 @@
 }
 * {
   box-sizing: border-box;
+}
+/* Workshop only. Keep standard properties separate from WebKit geometry. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-hover);
 }
 html {
   scroll-behavior: smooth;
@@ -732,32 +762,6 @@ dialog {
   width: min(740px, calc(100% - 32px));
   max-width: none;
   overflow: auto;
-}
-#searchDialog {
-  --scroll-thumb: rgba(201, 177, 148, 0.52);
-  scrollbar-width: thin;
-  scrollbar-color: var(--scroll-thumb) transparent;
-}
-/* Non-auto standard values override WebKit's pixel width and thumb styles. */
-@supports selector(::-webkit-scrollbar) {
-  #searchDialog {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
-  }
-  #searchDialog::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-  }
-  #searchDialog::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  #searchDialog::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
-    border-radius: 6px;
-  }
-  #searchDialog::-webkit-scrollbar-thumb:hover {
-    background: rgba(220, 183, 139, 0.82);
-  }
 }
 dialog::backdrop {
   background: #04080dc9;
